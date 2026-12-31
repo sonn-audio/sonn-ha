@@ -20,16 +20,18 @@ You need Home Assistant 2026.10 or newer and a running Sonn server, version 4.
 
 ## Install
 
-With [HACS](https://hacs.xyz), press the button and download **Sonn**:
+**1. Download it.** Press the button and download **Sonn**. Home Assistant 2026.12 and newer does this in its own
+Marketplace, an older one needs [HACS](https://hacs.xyz).
 
-[![Add Sonn to HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sonn-audio&repository=sonn-ha&category=integration)
+[![Download Sonn](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sonn-audio&repository=sonn-ha&category=integration)
 
-By hand: copy `custom_components/sonn` into `custom_components` in your Home Assistant configuration folder.
-
-Restart Home Assistant. Under **Settings > Devices & services** your server is waiting to be added. Not there? Press
-this button and enter its address. The port is 7090.
+**2. Add your server.** Press this button. The address of your server is filled in when it is found on your network;
+otherwise enter it yourself. The port is 7090.
 
 [![Add the Sonn integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=sonn)
+
+By hand instead of step 1: copy `custom_components/sonn` into `custom_components` in your Home Assistant configuration
+folder, and restart Home Assistant. After an update it needs a restart too.
 
 ## Good to know
 
