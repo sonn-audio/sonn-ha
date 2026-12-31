@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Enter the address of your Sonn server.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "The IP address or host name.",
+          "port": "7090"
+        }
+      },
+      "confirm": {
+        "description": "Add {name} ({host})?"
+      }
+    },
+    "error": {
+      "cannot_connect": "The server does not answer.",
+      "invalid_response": "This is not a Sonn server."
+    },
+    "abort": {
+      "already_configured": "This server has already been added.",
+      "reconfigure_successful": "The address has been changed.",
+      "unique_id_mismatch": "This is a different Sonn server.",
+      "cannot_connect": "The server does not answer.",
+      "invalid_response": "This is not a Sonn server."
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Sonn refused this: {error}"
+    },
+    "unknown_source": {
+      "message": "There is no input named {source}."
+    },
+    "announce_needs_url": {
+      "message": "An announcement needs a web address or a media source."
+    },
+    "announce_volume": {
+      "message": "announce_volume must be above 0 and at most 1."
+    },
+    "join_rejected": {
+      "message": "Not every room could join: {rejected}"
+    },
+    "not_a_room": {
+      "message": "{entity_id} is not a room of this Sonn server."
+    }
+  }
+}

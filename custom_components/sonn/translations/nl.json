@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Vul het adres van je Sonn-server in.",
+        "data": {
+          "host": "Host",
+          "port": "Poort"
+        },
+        "data_description": {
+          "host": "Het IP-adres of de hostnaam.",
+          "port": "7090"
+        }
+      },
+      "confirm": {
+        "description": "{name} ({host}) toevoegen?"
+      }
+    },
+    "error": {
+      "cannot_connect": "De server antwoordt niet.",
+      "invalid_response": "Dit is geen Sonn-server."
+    },
+    "abort": {
+      "already_configured": "Deze server is al toegevoegd.",
+      "reconfigure_successful": "Het adres is gewijzigd.",
+      "unique_id_mismatch": "Dit is een andere Sonn-server.",
+      "cannot_connect": "De server antwoordt niet.",
+      "invalid_response": "Dit is geen Sonn-server."
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Sonn weigerde dit: {error}"
+    },
+    "unknown_source": {
+      "message": "Er is geen ingang met de naam {source}."
+    },
+    "announce_needs_url": {
+      "message": "Een aankondiging heeft een webadres of mediabron nodig."
+    },
+    "announce_volume": {
+      "message": "announce_volume moet boven 0 en hoogstens 1 zijn."
+    },
+    "join_rejected": {
+      "message": "Niet elke kamer kon meedoen: {rejected}"
+    },
+    "not_a_room": {
+      "message": "{entity_id} is geen kamer van deze Sonn-server."
+    }
+  }
+}

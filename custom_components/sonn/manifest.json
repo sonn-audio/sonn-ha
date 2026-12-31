@@ -1,0 +1,14 @@
+{
+  "domain": "sonn",
+  "name": "Sonn",
+  "codeowners": ["@rudyberends"],
+  "config_flow": true,
+  "dependencies": ["http", "media_source"],
+  "documentation": "https://github.com/sonn-audio/sonn-ha",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/sonn-audio/sonn-ha/issues",
+  "requirements": [],
+  "version": "0.1.0",
+  "zeroconf": ["_sonncore._tcp.local."]
+}

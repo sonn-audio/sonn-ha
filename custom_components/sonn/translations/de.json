@@ -1,0 +1,52 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Gib die Adresse deines Sonn-Servers ein.",
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Die IP-Adresse oder der Hostname.",
+          "port": "7090"
+        }
+      },
+      "confirm": {
+        "description": "{name} ({host}) hinzufügen?"
+      }
+    },
+    "error": {
+      "cannot_connect": "Der Server antwortet nicht.",
+      "invalid_response": "Das ist kein Sonn-Server."
+    },
+    "abort": {
+      "already_configured": "Dieser Server wurde bereits hinzugefügt.",
+      "reconfigure_successful": "Die Adresse wurde geändert.",
+      "unique_id_mismatch": "Das ist ein anderer Sonn-Server.",
+      "cannot_connect": "Der Server antwortet nicht.",
+      "invalid_response": "Das ist kein Sonn-Server."
+    }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Sonn hat dies abgelehnt: {error}"
+    },
+    "unknown_source": {
+      "message": "Es gibt keinen Eingang mit dem Namen {source}."
+    },
+    "announce_needs_url": {
+      "message": "Eine Durchsage braucht eine Webadresse oder eine Medienquelle."
+    },
+    "announce_volume": {
+      "message": "announce_volume muss über 0 und höchstens 1 sein."
+    },
+    "join_rejected": {
+      "message": "Nicht jeder Raum konnte beitreten: {rejected}"
+    },
+    "not_a_room": {
+      "message": "{entity_id} ist kein Raum dieses Sonn-Servers."
+    }
+  }
+}
