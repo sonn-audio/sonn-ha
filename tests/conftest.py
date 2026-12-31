@@ -119,7 +119,7 @@ class FakeSonn:
 
 
 @pytest.fixture(autouse=True)
-def custom_integrations(enable_custom_integrations):
+def custom_integrations(enable_custom_integrations, mock_async_zeroconf):
     """Load the integration from this repository."""
 
 

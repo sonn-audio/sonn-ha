@@ -3,14 +3,14 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "description": "Vul het adres van je Sonn-server in.",
+        "description": "Vul het adres van je Sonn-server in. Is er een op je netwerk gevonden, dan staat het er al.",
         "data": {
           "host": "Host",
           "port": "Poort"
         },
         "data_description": {
           "host": "Het IP-adres of de hostnaam.",
-          "port": "7090"
+          "port": "Normaal 7090."
         }
       },
       "confirm": {

@@ -1,11 +1,24 @@
 """Tests for adding a server."""
 
 from ipaddress import ip_address
+from unittest.mock import AsyncMock, patch
+
+import pytest
 
 from homeassistant.config_entries import SOURCE_USER, SOURCE_ZEROCONF
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .conftest import SERVER_ID
+
+
+@pytest.fixture(autouse=True)
+def search():
+    """Find nothing on the network, unless a test says otherwise."""
+    with patch(
+        "custom_components.sonn.config_flow.SonnConfigFlow._search",
+        AsyncMock(return_value=None),
+    ) as mock:
+        yield mock
 
 
 def found(port, address="127.0.0.1"):
@@ -75,3 +88,16 @@ async def test_reconfigure_other_server(hass, sonn, entry):
         flow["flow_id"], {"host": "127.0.0.1", "port": sonn.server.port}
     )
     assert result["reason"] == "unique_id_mismatch"
+
+
+async def test_user_fills_in_what_is_found(hass, search):
+    """The address of a server on the network stands in the form already."""
+    search.return_value = {"host": "192.168.1.5", "port": 7091}
+    flow = await hass.config_entries.flow.async_init(
+        "sonn", context={"source": SOURCE_USER}
+    )
+    suggested = {
+        str(key): key.description["suggested_value"]
+        for key in flow["data_schema"].schema
+    }
+    assert suggested == {"host": "192.168.1.5", "port": 7091}

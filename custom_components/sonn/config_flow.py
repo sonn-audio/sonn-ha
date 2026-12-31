@@ -1,9 +1,13 @@
 """Config flow for Sonn."""
 
+import asyncio
 from typing import Any
 
 import probatio
+from zeroconf import ServiceStateChange, Zeroconf
+from zeroconf.asyncio import AsyncServiceBrowser, AsyncServiceInfo
 
+from homeassistant.components import zeroconf
 from homeassistant.config_entries import (
     SOURCE_RECONFIGURE,
     ConfigFlow,
@@ -15,6 +19,9 @@ from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
 from .api import SonnClient, SonnConnectionError, SonnError
 from .const import DEFAULT_PORT, DOMAIN
+
+SERVICE_TYPE = "_sonncore._tcp.local."
+SEARCH_SECONDS = 3
 
 
 class SonnConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -30,6 +37,40 @@ class SonnConfigFlow(ConfigFlow, domain=DOMAIN):
         client = SonnClient(async_get_clientsession(self.hass), host, port)
         server_id = await client.server_id()
         return server_id, await client.server_name() or "Sonn"
+
+    async def _search(self) -> dict[str, Any] | None:
+        """Look for a server that was not added yet, to fill in its address."""
+        aiozc = await zeroconf.async_get_async_instance(self.hass)
+        names: asyncio.Queue[str] = asyncio.Queue()
+
+        def found(
+            zeroconf: Zeroconf,
+            service_type: str,
+            name: str,
+            state_change: ServiceStateChange,
+        ) -> None:
+            if state_change is not ServiceStateChange.Removed:
+                names.put_nowait(name)
+
+        known = {entry.unique_id for entry in self._async_current_entries()}
+        browser = AsyncServiceBrowser(aiozc.zeroconf, SERVICE_TYPE, handlers=[found])
+        try:
+            async with asyncio.timeout(SEARCH_SECONDS):
+                while True:
+                    info = AsyncServiceInfo(SERVICE_TYPE, await names.get())
+                    if (
+                        await info.async_request(aiozc.zeroconf, SEARCH_SECONDS * 1000)
+                        and info.decoded_properties.get("id") not in known
+                        and (addresses := info.parsed_scoped_addresses())
+                    ):
+                        return {
+                            CONF_HOST: addresses[0],
+                            CONF_PORT: info.port or DEFAULT_PORT,
+                        }
+        except TimeoutError:
+            return None
+        finally:
+            await browser.async_cancel()
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -57,11 +98,12 @@ class SonnConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._abort_if_unique_id_configured(updates=data)
                 return self.async_create_entry(title=name, data=data)
 
-        known = user_input or (
-            self._get_reconfigure_entry().data
-            if self.source == SOURCE_RECONFIGURE
-            else {CONF_PORT: DEFAULT_PORT}
-        )
+        if user_input is not None:
+            known = user_input
+        elif self.source == SOURCE_RECONFIGURE:
+            known = dict(self._get_reconfigure_entry().data)
+        else:
+            known = await self._search() or {CONF_PORT: DEFAULT_PORT}
         schema = probatio.Schema(
             {
                 probatio.Required(CONF_HOST): str,
