@@ -1,1 +1,3 @@
-pytest-homeassistant-custom-component
+# The two belong together: the test package does not hold habluetooth to the version its Home Assistant uses.
+pytest-homeassistant-custom-component==0.13.375
+habluetooth==7.1.2
